@@ -54,13 +54,13 @@ const EducationForm = ({ data, onChange }) => {
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
                     <GraduationCap className="text-indigo-600" size={20} />
-                    {t('form.section.education')}
+                    <span>{t('form.section.education')}</span>
                 </h3>
                 <button
                     onClick={addItem}
                     className="btn-secondary text-xs px-3 py-1.5 flex items-center gap-1 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
                 >
-                    <Plus size={14} /> {t('form.education.add')}
+                    <Plus size={14} /> <span>{t('form.education.add')}</span>
                 </button>
             </div>
 

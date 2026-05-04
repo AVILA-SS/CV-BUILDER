@@ -55,13 +55,13 @@ const ExperienceForm = ({ data, onChange }) => {
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-semibold text-slate-800 flex items-center gap-2">
                     <Briefcase className="text-indigo-600" size={20} />
-                    {t('form.section.experience')}
+                    <span>{t('form.section.experience')}</span>
                 </h3>
                 <button
                     onClick={addItem}
                     className="btn-secondary text-xs px-3 py-1.5 flex items-center gap-1 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 transition-colors"
                 >
-                    <Plus size={14} /> {t('form.experience.add')}
+                    <Plus size={14} /> <span>{t('form.experience.add')}</span>
                 </button>
             </div>
 
@@ -141,7 +141,7 @@ const ExperienceForm = ({ data, onChange }) => {
                                     <Calendar size={14} className="text-slate-400" />
                                     {item.current ? (
                                         <div className="w-full p-2 bg-green-50 text-green-700 text-sm rounded font-medium border border-green-100 text-center">
-                                            {t('form.experience.present')}
+                                            <span>{t('form.experience.present')}</span>
                                         </div>
                                     ) : (
                                         <input
@@ -162,7 +162,7 @@ const ExperienceForm = ({ data, onChange }) => {
                                         className="rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 w-4 h-4 cursor-pointer"
                                     />
                                     <label htmlFor={`current-${item.id}`} className="text-xs text-slate-600 cursor-pointer select-none">
-                                        {t('form.experience.currentWork')}
+                                        <span>{t('form.experience.currentWork')}</span>
                                     </label>
                                 </div>
                             </div>
