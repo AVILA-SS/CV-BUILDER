@@ -1,0 +1,7 @@
+/* Reseting default Vite styles that interface with our layout */
+#root {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}

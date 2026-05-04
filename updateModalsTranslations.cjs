@@ -1,0 +1,117 @@
+const fs = require('fs');
+const path = require('path');
+
+const contextPath = path.join(__dirname, 'src', 'context', 'LanguageContext.jsx');
+let content = fs.readFileSync(contextPath, 'utf8');
+
+const additions = {
+    en: `        'form.html.errorGen': 'Error generating template. Please try again.',
+        'modal.import.title': 'AI CV Import',
+        'modal.import.subtitle': 'Auto-fill your data using Gemini AI',
+        'modal.import.file': 'Image / PDF',
+        'modal.import.text': 'Paste Text',
+        'modal.import.drop': 'Click or drag file to upload',
+        'modal.import.support': 'Supports PDF, PNG, JPG, WEBP (Max 5MB)',
+        'modal.import.paste': 'Paste your CV text here...',
+        'modal.import.cancel': 'Cancel',
+        'modal.import.extracting': 'Extracting...',
+        'modal.import.extract': 'Extract Data',
+        'modal.coach.title': 'AI CV Coach',
+        'modal.coach.subtitle': 'Get smart suggestions to improve your resume',
+        'modal.coach.analyze': 'Analyze My CV',
+        'modal.coach.analyzing': 'Analyzing...',
+        'modal.coach.close': 'Close'`,
+    es: `        'form.html.errorGen': 'Error al generar la plantilla. Por favor intenta de nuevo.',
+        'modal.import.title': 'Importar CV con IA',
+        'modal.import.subtitle': 'Autocompleta tus datos usando Gemini AI',
+        'modal.import.file': 'Imagen / PDF',
+        'modal.import.text': 'Pegar Texto',
+        'modal.import.drop': 'Haz clic o arrastra un archivo aquí',
+        'modal.import.support': 'Soporta PDF, PNG, JPG, WEBP (Máx 5MB)',
+        'modal.import.paste': 'Pega el texto de tu currículum aquí...',
+        'modal.import.cancel': 'Cancelar',
+        'modal.import.extracting': 'Extrayendo...',
+        'modal.import.extract': 'Extraer Datos',
+        'modal.coach.title': 'Coach de CV IA',
+        'modal.coach.subtitle': 'Obtén sugerencias inteligentes para mejorar tu currículum',
+        'modal.coach.analyze': 'Analizar mi CV',
+        'modal.coach.analyzing': 'Analizando...',
+        'modal.coach.close': 'Cerrar'`,
+    it: `        'form.html.errorGen': 'Errore durante la generazione del modello. Riprova.',
+        'modal.import.title': 'Importa CV con IA',
+        'modal.import.subtitle': 'Compila automaticamente i tuoi dati usando Gemini AI',
+        'modal.import.file': 'Immagine / PDF',
+        'modal.import.text': 'Incolla Testo',
+        'modal.import.drop': 'Clicca o trascina un file qui',
+        'modal.import.support': 'Supporta PDF, PNG, JPG, WEBP (Max 5MB)',
+        'modal.import.paste': 'Incolla qui il testo del tuo CV...',
+        'modal.import.cancel': 'Annulla',
+        'modal.import.extracting': 'Estrazione...',
+        'modal.import.extract': 'Estrai Dati',
+        'modal.coach.title': 'Coach CV IA',
+        'modal.coach.subtitle': 'Ottieni suggerimenti intelligenti per migliorare il tuo CV',
+        'modal.coach.analyze': 'Analizza il mio CV',
+        'modal.coach.analyzing': 'Analisi...',
+        'modal.coach.close': 'Chiudi'`,
+    fr: `        'form.html.errorGen': 'Erreur de génération. Veuillez réessayer.',
+        'modal.import.title': 'Importation de CV par l\\'IA',
+        'modal.import.subtitle': 'Remplissage automatique avec Gemini AI',
+        'modal.import.file': 'Image / PDF',
+        'modal.import.text': 'Coller le texte',
+        'modal.import.drop': 'Cliquez ou glissez un fichier pour le télécharger',
+        'modal.import.support': 'Prend en charge PDF, PNG, JPG, WEBP (Max 5 Mo)',
+        'modal.import.paste': 'Collez le texte de votre CV ici...',
+        'modal.import.cancel': 'Annuler',
+        'modal.import.extracting': 'Extraction...',
+        'modal.import.extract': 'Extraire les données',
+        'modal.coach.title': 'Coach CV par l\\'IA',
+        'modal.coach.subtitle': 'Obtenez des suggestions intelligentes pour améliorer votre CV',
+        'modal.coach.analyze': 'Analyser mon CV',
+        'modal.coach.analyzing': 'Analyse...',
+        'modal.coach.close': 'Fermer'`,
+    pt: `        'form.html.errorGen': 'Erro ao gerar o modelo. Tente novamente.',
+        'modal.import.title': 'Importar CV com IA',
+        'modal.import.subtitle': 'Preencha seus dados automaticamente com Gemini AI',
+        'modal.import.file': 'Imagem / PDF',
+        'modal.import.text': 'Colar Texto',
+        'modal.import.drop': 'Clique ou arraste um arquivo para enviar',
+        'modal.import.support': 'Suporta PDF, PNG, JPG, WEBP (Máx 5MB)',
+        'modal.import.paste': 'Cole o texto do seu CV aqui...',
+        'modal.import.cancel': 'Cancelar',
+        'modal.import.extracting': 'Extraindo...',
+        'modal.import.extract': 'Extrair Dados',
+        'modal.coach.title': 'Coach de CV com IA',
+        'modal.coach.subtitle': 'Receba sugestões inteligentes para melhorar seu currículo',
+        'modal.coach.analyze': 'Analisar meu CV',
+        'modal.coach.analyzing': 'Analisando...',
+        'modal.coach.close': 'Fechar'`,
+    de: `        'form.html.errorGen': 'Fehler bei der Vorlagengenerierung. Bitte versuchen Sie es erneut.',
+        'modal.import.title': 'KI CV-Import',
+        'modal.import.subtitle': 'Automatisches Ausfüllen Ihrer Daten mit Gemini AI',
+        'modal.import.file': 'Bild / PDF',
+        'modal.import.text': 'Text einfügen',
+        'modal.import.drop': 'Klicken oder ziehen Sie eine Datei hierher',
+        'modal.import.support': 'Unterstützt PDF, PNG, JPG, WEBP (Max 5MB)',
+        'modal.import.paste': 'Fügen Sie hier Ihren CV-Text ein...',
+        'modal.import.cancel': 'Abbrechen',
+        'modal.import.extracting': 'Extrahieren...',
+        'modal.import.extract': 'Daten extrahieren',
+        'modal.coach.title': 'KI CV-Coach',
+        'modal.coach.subtitle': 'Erhalten Sie intelligente Vorschläge zur Verbesserung Ihres Lebenslaufs',
+        'modal.coach.analyze': 'Meinen CV analysieren',
+        'modal.coach.analyzing': 'Analysieren...',
+        'modal.coach.close': 'Schließen'`
+};
+
+content = content.replace(/'form\.html\.errorGen': '.*?'/g, (match) => {
+    if (match.includes('Error generating template')) return additions.en;
+    if (match.includes('Error al generar la plantilla')) return additions.es;
+    if (match.includes('Errore durante la generazione')) return additions.it;
+    if (match.includes('Erreur de génération')) return additions.fr;
+    if (match.includes('Erro ao gerar')) return additions.pt;
+    if (match.includes('Fehler bei der Vorlagengenerierung')) return additions.de;
+    return match;
+});
+
+fs.writeFileSync(contextPath, content);
+console.log('LanguageContext.jsx updated with Modals translations successfully.');
